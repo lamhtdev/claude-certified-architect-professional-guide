@@ -26,12 +26,12 @@ The **happy-path interview is the named anti-pattern** here. Ask only how the pr
 
 Discovery is finished when four things are agreed, in writing, by people who can commit to them. Not when the meetings stop.
 
-| What must be settled | The question that settles it | What goes wrong without it |
-|---|---|---|
-| The **baseline** | What is the current performance, measured, not remembered? | No way to tell later whether anything improved. Every claim becomes an argument about whether the old process was really that bad. |
-| The **target** | What number, by when, counts as success? | Success is decided retrospectively by whoever is most senior in the room. |
-| The **constraints** | What binds this design regardless of what we would prefer? | The week-six invalidation. |
-| The **owner** | Who is accountable for the outcome moving, and can they commit? | An agreed target nobody is answerable for, which is a target in name only. |
+| What must be settled | The question that settles it                                    | What goes wrong without it                                                                                                         |
+| -------------------- | --------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| The **baseline**     | What is the current performance, measured, not remembered?      | No way to tell later whether anything improved. Every claim becomes an argument about whether the old process was really that bad. |
+| The **target**       | What number, by when, counts as success?                        | Success is decided retrospectively by whoever is most senior in the room.                                                          |
+| The **constraints**  | What binds this design regardless of what we would prefer?      | The week-six invalidation.                                                                                                         |
+| The **owner**        | Who is accountable for the outcome moving, and can they commit? | An agreed target nobody is answerable for, which is a target in name only.                                                         |
 
 All four bind the design. None of them is produced by it. Holding that line is the single most useful discipline in this chapter, because most wrong answers about discovery are build work wearing a discovery costume.
 
@@ -74,16 +74,16 @@ Wrong answers here are almost never lazy. They usually name a real, competent, u
 - **Treating a binding constraint as a preference**. The option suggests negotiating an exception, escalating for a waiver, or carrying on while somebody sorts it out. Certain obligations hold whatever your timeline says, and carrying on while a waiver is pending simply enlarges the pile of work you throw away if it never arrives. The test: does the requirement come from **outside the organization** you would be negotiating with?
 - **Locating the failure in the room rather than in the questions**. The option reads a late requirement as proof that the customer is complicated or that somebody should have spoken up. Both make it another party's fault, and neither improves the next engagement. The test: could an **earlier question**, put to a **person you could have named in advance**, have brought this out? If it could, the **defect is yours**.
 
-| When the scenario says | The answer is usually | The trap is usually |
-|---|---|---|
-| Somebody has described the thing they want built | Pull the request apart into the solution named and the problem behind it, before anything else happens | Any option that begins refining, scoping or pricing what was named |
-| A requirement appeared late and invalidated finished work | Repair the elicitation: which questions get asked, and of whom | Reading it as customer complexity, individual fault, or something to bargain down |
-| An obligation is described as regulatory, jurisdictional or contractual | Accept that it binds, and replan now | Chasing a waiver, or proceeding on the assumption one will arrive |
-| You are asked which activities count as discovery | Only what bounds the design: measured baseline, dated target, binding constraints, accountable owner | Prompt drafts, model selection, screen designs and architecture diagrams, every one of which needs an answer discovery has not delivered yet |
-| A previous engagement resembled this one | Characterize this problem on its own terms, then check whether the resemblance holds up | Opening with the earlier shape, which fixes the engagement to a comparison nobody tested |
-| Production data is offered early | Settle which question the data is meant to answer first | Pulling the data instead of doing discovery, which also starts a privacy discussion nobody came prepared for |
-| The process as described sounds clean | Ask what happens on the days it does not work, and how many of those there are | Writing down the happy path as though it were the process |
-| A requirement has to be classified | Non-functional if it would still read correctly for a system doing entirely different work | Filing a latency, cost, availability or residency number as part of the job description |
+| When the scenario says                                                  | The answer is usually                                                                                  | The trap is usually                                                                                                                          |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Somebody has described the thing they want built                        | Pull the request apart into the solution named and the problem behind it, before anything else happens | Any option that begins refining, scoping or pricing what was named                                                                           |
+| A requirement appeared late and invalidated finished work               | Repair the elicitation: which questions get asked, and of whom                                         | Reading it as customer complexity, individual fault, or something to bargain down                                                            |
+| An obligation is described as regulatory, jurisdictional or contractual | Accept that it binds, and replan now                                                                   | Chasing a waiver, or proceeding on the assumption one will arrive                                                                            |
+| You are asked which activities count as discovery                       | Only what bounds the design: measured baseline, dated target, binding constraints, accountable owner   | Prompt drafts, model selection, screen designs and architecture diagrams, every one of which needs an answer discovery has not delivered yet |
+| A previous engagement resembled this one                                | Characterize this problem on its own terms, then check whether the resemblance holds up                | Opening with the earlier shape, which fixes the engagement to a comparison nobody tested                                                     |
+| Production data is offered early                                        | Settle which question the data is meant to answer first                                                | Pulling the data instead of doing discovery, which also starts a privacy discussion nobody came prepared for                                 |
+| The process as described sounds clean                                   | Ask what happens on the days it does not work, and how many of those there are                         | Writing down the happy path as though it were the process                                                                                    |
+| A requirement has to be classified                                      | Non-functional if it would still read correctly for a system doing entirely different work             | Filing a latency, cost, availability or residency number as part of the job description                                                      |
 
 One habit carries further than the table. When an option describes an **activity you would genuinely do on this project**, ask when you would do it. Most wrong answers in this area are correct answers to a question that comes three weeks later.
 

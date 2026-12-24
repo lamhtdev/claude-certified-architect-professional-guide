@@ -16,6 +16,8 @@ Forty-one duplicate address updates is a rounding error and an afternoon of clea
 
 ## Four Model Properties Fixed Before You Design Anything
 
+^3a2a8e
+
 Four properties of the technology are settled before anyone draws anything, and every one of them constrains the design whether or not the design accounts for it.
 
 The **model is not deterministic**. Identical inputs can produce different outputs even with temperature pinned to 0, on Anthropic's own inference service and on third-party providers.<sup>[1]</sup> That sentence is worth a second pass for anyone who has ever promised a stakeholder that a given input will always yield a given result. A requirement phrased as "the same case must always get the same answer" is not a requirement the model satisfies on its own. It is a requirement satisfied by a deterministic component sitting beside the model, and that component has to appear in the architecture.
@@ -34,17 +36,19 @@ Hold those four beside the 41 before you draw a single box. The reason one accur
 
 There are exactly three candidates. Assigning work to the wrong one is the most expensive mistake in this domain, and it is expensive specifically because the resulting system still works most of the time.
 
-| Owner | Give it | Never give it | How it fails |
-|---|---|---|---|
-| Claude | Judgment over unstructured input. Language, ambiguity, anything where a competent person would say "it depends." | Arithmetic that has to reconcile. Anything requiring an identical answer every time. Any fact that lives in a system of record. | Plausibly. It returns a well-formed answer that happens to be wrong, and nothing in the output looks different from a right one. |
-| Existing deterministic systems | Calculation, lookup, entitlement, validation, and the authoritative value of every owned fact. | Interpretation of anything a person wrote in free text. | Loudly. It throws, times out, or returns an error code. Somebody finds out. |
-| Humans | Decisions somebody has to be accountable for. Exceptions. The cases the design did not anticipate. | Volume. Anything routed to them because the design declined to decide. | Slowly, then all at once. Attention degrades long before throughput does. |
+| Owner                          | Give it                                                                                                          | Never give it                                                                                                                   | How it fails                                                                                                                     |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Claude                         | Judgment over unstructured input. Language, ambiguity, anything where a competent person would say "it depends." | Arithmetic that has to reconcile. Anything requiring an identical answer every time. Any fact that lives in a system of record. | Plausibly. It returns a well-formed answer that happens to be wrong, and nothing in the output looks different from a right one. |
+| Existing deterministic systems | Calculation, lookup, entitlement, validation, and the authoritative value of every owned fact.                   | Interpretation of anything a person wrote in free text.                                                                         | Loudly. It throws, times out, or returns an error code. Somebody finds out.                                                      |
+| Humans                         | Decisions somebody has to be accountable for. Exceptions. The cases the design did not anticipate.               | Volume. Anything routed to them because the design declined to decide.                                                          | Slowly, then all at once. Attention degrades long before throughput does.                                                        |
 
 That third column is not decoration. Tools are the documented mechanism for connecting Claude to external systems and APIs,<sup>[5]</sup> and what a tool actually buys is a change of owner: after the call returns, the external system is the authority on that fact and the model is not. So when a design asks the model to recall a customer's credit limit, the defect is not prompt quality and no amount of prompt engineering will repair it. The defect is that a fact is held by the wrong owner.
 
 The failure column matters more than either of the middle two. Deterministic systems fail loudly and people fail slowly, and existing monitoring was built for exactly those two shapes. Claude fails plausibly, which none of that tooling understands, because a confident wrong answer emits no error, trips no threshold, and looks in every log exactly like a confident right one. That asymmetry is the reason the architecture around the model is always larger than the model.
 
 ## Placing the Delegation Boundary: Three Questions
+
+^6a2baa
 
 The line separating work handed to the model from work kept under deterministic or human control is the **delegation boundary**. Drawing it is not a step in the design. It is the design, and the rest of the architecture is bookkeeping around it.
 
@@ -62,28 +66,30 @@ Stakes route work. Confidence does not.
 
 ## Four Named Competencies, and Where Each One Lives in This Book
 
+^4e800c
+
 The delegation boundary has a name outside this book, and so do three of its neighbors. Anthropic's **AI Fluency** framework sets out **four competencies**, known as the **4Ds**, and a scenario will sometimes name one of them and expect you to know which kind of answer it is asking for.
 
-| Competency | What it decides |
-|---|---|
-| **Delegation** | What work to do **yourself**, what to do with the **model**, what to let it **handle alone** |
-| **Description** | How to **tell the system what you want**, clearly enough that it can do the work |
-| **Discernment** | How to **judge what came back**, how it was **produced**, and how the system **behaved** |
-| **Diligence** | Who takes **responsibility** for the collaboration and for what **gets shipped** from it |
+| Competency      | What it decides                                                                              |
+| --------------- | -------------------------------------------------------------------------------------------- |
+| **Delegation**  | What work to do **yourself**, what to do with the **model**, what to let it **handle alone** |
+| **Description** | How to **tell the system what you want**, clearly enough that it can do the work             |
+| **Discernment** | How to **judge what came back**, how it was **produced**, and how the system **behaved**     |
+| **Diligence**   | Who takes **responsibility** for the collaboration and for what **gets shipped** from it     |
 
 Each has three named parts, **twelve in all**, and there is no thirteenth.
 
-**Delegation** is **Problem Awareness**, understanding the goal and the work; **Platform Awareness**, knowing what the system can and cannot do; and **Task Delegation**, dividing the work between human and model. That is this chapter, with the boundary question standing in for all three.
+**Delegation** is **Problem Awareness**, understanding the goal and the work; **Platform Awareness**, knowing what the system can and cannot do; and **Task Delegation**, dividing the work between human and model. That is this chapter, with the boundary question standing in for all three. ^1b959f
 
-**Description** is **Product Description**, what you want made; **Process Description**, how you want it approached; and **Performance Description**, how you want the system to behave while doing it. That is chapter 8.
+**Description** is **Product Description**, what you want made; **Process Description**, how you want it approached; and **Performance Description**, how you want the system to behave while doing it. That is chapter 8. ^8b1fca
 
-**Discernment** is **Product Discernment**, whether the output was any good; **Process Discernment**, whether the route to it was sound; and **Performance Discernment**, whether the interaction itself worked. That is chapters 13 and 17.
+**Discernment** is **Product Discernment**, whether the output was any good; **Process Discernment**, whether the route to it was sound; and **Performance Discernment**, whether the interaction itself worked. That is chapters 13 and 17. ^67c13f
 
-**Diligence** is **Creation Diligence**, which system and used how; **Transparency Diligence**, who gets told what the model did; and **Deployment Diligence**, **verifying and vouching** for what you ship. That is chapters 15 and 16.
+**Diligence** is **Creation Diligence**, which system and used how; **Transparency Diligence**, who gets told what the model did; and **Deployment Diligence**, **verifying and vouching** for what you ship. That is chapters 15 and 16. ^22522d
 
 Two structural facts are worth more than the list.
 
-**Description and Discernment** are **one loop seen from two ends**. Description is you **telling the system what you want**; Discernment is you **judging what came back**. They run as a **cycle** rather than as two separate skills, and that has a consequence you will use: a **Discernment finding usually implies a Description repair**. When a scenario reports that a system produced something unsatisfactory, the fix often sits on the **Description side** even though the observation is a **Discernment one**.
+**Description and Discernment** are **one loop seen from two ends**. Description is you **telling the system what you want**; Discernment is you **judging what came back**. They run as a **cycle** rather than as two separate skills, and that has a consequence you will use: a **Discernment finding usually implies a Description repair**. When a scenario reports that a system produced something unsatisfactory, the fix often sits on the **Description side** even though the observation is a **Discernment one**. ^6c1375
 
 The four also apply across **three ways of working**. In **automation** the system **executes your instructions**. In **augmentation** you and it **work as partners**. In **agency** it **works independently on your behalf**, and you shape its **knowledge and behavior** rather than its individual actions. Nearly every scenario on this exam is the third. That is why **Delegation and Diligence carry the weight** here: once the system acts on its own, what it may **act** on and who **answers for the result** is the whole job.
 
@@ -97,12 +103,12 @@ Sample size, response rates, pilot duration, whether the right people were surve
 
 The blueprint asks for end-to-end architecture and it names the stages: input, processing, output, feedback loops. Four stages. Most designs presented for review have three.
 
-| Stage | The decision | The question that settles it | Skip it and |
-|---|---|---|---|
-| Input | Where does work enter, and in what shape? | What is the trigger, and does it arrive once, at least once, or unreliably? | Volume, batching and latency assumptions get made by accident instead of on purpose. |
-| Processing | Who owns each step, on which side of the boundary? | For every fact used, is the model recalling it or being handed it? | The model quietly becomes the authority on things it cannot know. |
-| Output | Where does the result land, and what acts on it? | Does anything downstream treat this as authoritative, and is it entitled to? | A draft becomes a decision, because nothing in the pipe distinguishes them. |
-| Feedback | How does anyone learn this was wrong? | What signal reaches a named person, how fast, and what are they expected to do? | The result is a system with no way to report that it is failing. |
+| Stage      | The decision                                       | The question that settles it                                                    | Skip it and                                                                          |
+| ---------- | -------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Input      | Where does work enter, and in what shape?          | What is the trigger, and does it arrive once, at least once, or unreliably?     | Volume, batching and latency assumptions get made by accident instead of on purpose. |
+| Processing | Who owns each step, on which side of the boundary? | For every fact used, is the model recalling it or being handed it?              | The model quietly becomes the authority on things it cannot know.                    |
+| Output     | Where does the result land, and what acts on it?   | Does anything downstream treat this as authoritative, and is it entitled to?    | A draft becomes a decision, because nothing in the pipe distinguishes them.          |
+| Feedback   | How does anyone learn this was wrong?              | What signal reaches a named person, how fast, and what are they expected to do? | The result is a system with no way to report that it is failing.                     |
 
 The fourth row is the one that gets dropped, and it is dropped for a reason that sounds entirely sensible in the room. Feedback is post-launch. It is a phase-two concern. The pilot does not need it.
 
