@@ -18,7 +18,7 @@ The habit that makes the verdict honest is small: say **what would have to be tr
 
 ## Sizing Is Arithmetic You Can Do Before Writing Anything
 
-Most feasibility questions are settled by four numbers, and all four are obtainable before a line of code exists.
+Most feasibility questions are settled by four numbers, and all four are obtainable before a line of code exists. ^6rnd50
 
 How much has to fit at once. Context windows differ by model. Some carry a 1M-token window and others 200k, and a single request tops out at 600 images or PDF pages, or 100 on the smaller-window models.<sup>[1]</sup> If a single unit of work does not fit, no amount of prompt craft rescues it and the design needs retrieval or decomposition. That is a structural finding, not a tuning problem.
 
@@ -42,15 +42,15 @@ The **named anti-pattern** is treating a **stated commitment** as a **soft targe
 
 ## The Five Value Pillars, and the Two Everyone Confuses
 
-Business value comes in five kinds, and the exam-relevant skill is not reciting them. It is reading a described outcome and naming which kind it is, because most of the difficulty lives in one distinction.
+Business value comes in five kinds, and the exam-relevant skill is not reciting them. It is reading a described outcome and naming which kind it is, because most of the difficulty lives in one distinction. ^xq0n41
 
-| Pillar | What is being claimed | The measurement that proves it |
-|---|---|---|
-| **Efficiency** | The same work now costs less time or money | Time or money consumed per unit of work |
-| **Productivity** | The same people now produce more | Output per person, per period |
-| **Transformation** | Work that was not previously possible now happens | A capability exists that did not exist before, at any cost |
-| **Cost** | Total spend changes | Spend, including spend the new system introduced |
-| **Performance SLA** | A commitment with a consequence attached | The committed number, and what is owed when it is missed |
+| Pillar              | What is being claimed                             | The measurement that proves it                             |
+| ------------------- | ------------------------------------------------- | ---------------------------------------------------------- |
+| **Efficiency**      | The same work now costs less time or money        | Time or money consumed per unit of work                    |
+| **Productivity**    | The same people now produce more                  | Output per person, per period                              |
+| **Transformation**  | Work that was not previously possible now happens | A capability exists that did not exist before, at any cost |
+| **Cost**            | Total spend changes                               | Spend, including spend the new system introduced           |
+| **Performance SLA** | A commitment with a consequence attached          | The committed number, and what is owed when it is missed   |
 
 Efficiency and productivity are the pair that gets swapped, and the test is mechanical: look at the denominator.
 
@@ -62,11 +62,11 @@ Two consequences fall out of that test and both are worth carrying.
 
 **Eliminating a role is efficiency, not transformation**. The same work is being done for less. Nothing new became possible.
 
-**Time saved is not automatically value realized**. When hours per document drop and billable output stays flat, the efficiency gain is real and the productivity gain did not happen. That is not a rounding error, it is the most common way a successful pilot produces no business result, and naming it as unrealized productivity is what lets somebody go and fix it.
+**Time saved is not automatically value realized**. When hours per document drop and billable output stays flat, the efficiency gain is real and the productivity gain did not happen. That is not a rounding error, it is the most common way a successful pilot produces no business result, and naming it as unrealized productivity is what lets somebody go and fix it. ^zq0slb
 
 ## What Each Lifecycle Phase Owes the Next One
 
-The lifecycle runs discovery, design, handoff, monitoring, iteration. The useful way to hold it is not as a sequence of activities but as a chain of obligations: a **phase output is only real if a later phase consumes** it.
+The lifecycle runs discovery, design, handoff, monitoring, iteration. The useful way to hold it is not as a sequence of activities but as a chain of obligations: a **phase output is only real if a later phase consumes** it. ^mus41c
 
 That is the test that separates a genuine deliverable from a ceremonial one. A reusable evaluation set is consumed later. A distilled set of findings is consumed later. A status deck, an announcement, a frozen snapshot of a document nobody opens again, all record or celebrate what already happened and hand nothing forward.
 
@@ -84,10 +84,10 @@ A signal **forces redesign** only when it names a **requirement the current deco
 
 Accuracy is below target on a subset of cases: the components are still the right components, so that is iteration. Latency is 40% over on the slowest path: still iteration. A new requirement arrives that the system has no place to put, because no component owns that concept and no interface carries it: that is redesign, and calling it iteration means you will spend three months adding a fourth parameter to something that needed a new part.
 
-Volume alone almost never forces redesign. A change in what the system must be able to say usually does.
+Volume alone almost never forces redesign. A change in what the system must be able to say usually does. ^7gjncs
 
 ## How Wrong Answers Are Built on Sizing and Value Questions
-Four families cover almost everything here.
+Four families cover almost everything here. ^tqbgpv
 
 - The **wrong denominator**. The option assigns an outcome to a pillar by picking up its most striking noun rather than its measurement. Time per document sounds like productivity because it involves people getting more done. It is efficiency, because the measure is per document. The test: what is the **outcome measured per**? **Per unit of work is efficiency**, **per person is productivity**, and a **capability that did not previously exist** at all is transformation.
 - The **commitment demoted to a preference**. The option trades a stated service level against cost or quality, or defers it to tuning. The test: is **something owed when the number is missed**? If yes, it **eliminates rather than scores**.

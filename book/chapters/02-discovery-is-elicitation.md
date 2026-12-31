@@ -6,19 +6,19 @@
 
 Somebody tells you what they want built. That sentence contains a solution, and the solution arrived attached to a problem you have not heard yet.
 
-**Discovery** is the work of telling the **solution somebody named** apart from the **problem they never mentioned**. Every other early activity, the estimate, the prototype, the model pick, the screen designs, spends money or engineering time on an answer whose fit to the real problem is still an open question. Run them in the wrong order and every meeting afterwards is about improving the thing you made rather than about whether it should exist at all.
+**Discovery** is the work of telling the **solution somebody named** apart from the **problem they never mentioned**. Every other early activity, the estimate, the prototype, the model pick, the screen designs, spends money or engineering time on an answer whose fit to the real problem is still an open question. Run them in the wrong order and every meeting afterwards is about improving the thing you made rather than about whether it should exist at all. ^zgojqd
 
 This needs a method rather than good intentions, and the reason sits in the humans, not in their character. People **respond to what they are asked**, and raise whatever **strikes them as pertinent**. Both halves are entirely reasonable and both halves lose you constraints. A compliance officer does not open with the data residency rule any more than you would open a conversation about a car by mentioning that roads exist. It is background. It is obvious. It is obvious to them.
 
 ## The Undocumented Assumption, and Two Kinds Nobody Mentions
 
-Name the thing you are hunting: the **undocumented assumption** is a constraint that binds the design, was true before the project started, and has not been said out loud because nobody asked a question that would have surfaced it.
+Name the thing you are hunting: the **undocumented assumption** is a constraint that binds the design, was true before the project started, and has not been said out loud because nobody asked a question that would have surfaced it. ^r11qje
 
 They come in two families, and the two need different questions.
 
-The **obvious-to-them constraint**. Regulatory obligations, data residency, retention rules, an existing contract with a vendor, a union agreement about how work is allocated. These are not secrets. They are so permanent in the stakeholder's world that mentioning them feels like explaining what a week is. Surface them by asking about the category rather than the instance: what rules govern where this data can live, who else has a claim on this process, what has to be true for legal to sign.
+The **obvious-to-them constraint**. Regulatory obligations, data residency, retention rules, an existing contract with a vendor, a union agreement about how work is allocated. These are not secrets. They are so permanent in the stakeholder's world that mentioning them feels like explaining what a week is. Surface them by asking about the category rather than the instance: what rules govern where this data can live, who else has a claim on this process, what has to be true for legal to sign. ^k4kyvh
 
-The **embarrassing constraint**. The documented process is not the actual process. The data has a quality problem everybody works around. Two teams disagree about who owns the decision and have never resolved it. Nobody volunteers these, because volunteering them is a confession. Surface them by asking about exceptions and workarounds rather than about the process: what happens when the normal path does not work, how often that is, who fixes it.
+The **embarrassing constraint**. The documented process is not the actual process. The data has a quality problem everybody works around. Two teams disagree about who owns the decision and have never resolved it. Nobody volunteers these, because volunteering them is a confession. Surface them by asking about exceptions and workarounds rather than about the process: what happens when the normal path does not work, how often that is, who fixes it. ^kv1k9h
 
 The **happy-path interview is the named anti-pattern** here. Ask only how the process is supposed to work and you get a tidy requirements document describing something nobody actually does, and the discrepancy then turns up during acceptance, where fixing it costs a redesign instead of a question.
 
@@ -39,7 +39,7 @@ A prompt is not a requirement, it gets drafted and redrafted all the way through
 
 ## Two Kinds of Requirement, Separated by the Unit They Are Measured In
 
-Discovery collects requirements of two kinds, and keeping them apart matters because different people sign them off and different tests verify them.
+Discovery collects requirements of two kinds, and keeping them apart matters because different people sign them off and different tests verify them. ^butgea
 
 A **functional requirement** names a **behavior the system owes**. Extract the invoice total. Route the ticket to the right queue. Refuse anything falling outside policy. Every one of those sentences is **about this particular job** and could not be lifted onto a different one without becoming nonsense.
 
@@ -47,13 +47,13 @@ A **non-functional requirement** puts a **bound on how that behavior is delivere
 
 Which gives you a test taking about four seconds. **Lift the requirement onto a system doing something else entirely** and see whether it survives the move. If it does, it is non-functional, and it belongs among the **binding constraints** rather than in the description of the work.
 
-The reason to bother is that the second kind is where projects die. A functional requirement that was missed produces a feature nobody built, which is embarrassing and fixable. A non-functional requirement that was missed produces a system that does the right thing at the wrong speed, in the wrong place, or at a price nobody approved, and repairing that is usually an architecture change rather than a feature.
+The reason to bother is that the second kind is where projects die. A functional requirement that was missed produces a feature nobody built, which is embarrassing and fixable. A non-functional requirement that was missed produces a system that does the right thing at the wrong speed, in the wrong place, or at a price nobody approved, and repairing that is usually an architecture change rather than a feature. ^fpyqx4
 
 ## Who Is Not in the Room Decides What You Will Not Hear
 
-Structured discovery is mostly a question about attendance. Every category of constraint has an **owner**, and a constraint whose **owner is not in the room** will **not be raised**. That is not a risk to manage. It is arithmetic.
+Structured discovery is mostly a question about attendance. Every category of constraint has an **owner**, and a constraint whose **owner is not in the room** will **not be raised**. That is not a risk to manage. It is arithmetic. ^pvgkh5
 
-So work the list backwards. Rather than inviting the people the sponsor suggests, enumerate the kinds of constraint that could invalidate this design, then ask who in this organization is the authority on each. Legal and compliance for what the data may do. Security for who may see it. Operations for what the process actually looks like on a Tuesday. Finance for what the number has to be. The people doing the work today for the exceptions nobody documented.
+So work the list backwards. Rather than inviting the people the sponsor suggests, enumerate the kinds of constraint that could invalidate this design, then ask who in this organization is the authority on each. Legal and compliance for what the data may do. Security for who may see it. Operations for what the process actually looks like on a Tuesday. Finance for what the number has to be. The people doing the work today for the exceptions nobody documented. ^kbg8b6
 
 Then the test that makes it real: for each of those, has **somebody with authority actually said the words**, or are you **assuming**?
 
@@ -63,7 +63,7 @@ When a binding constraint appears late, the defect belongs to the elicitation an
 
 Some words reliably sit on top of unexamined complexity. When somebody says the system just needs to read the ticket and route it, that word is doing load-bearing work: it means the speaker has compressed something they have not examined. The same goes for only, simply and basically.
 
-None of these is a lie. Each is a summary, offered in good faith, by somebody who is not thinking about the part you need. The move is not to challenge the word. It is to ask what happens in the case where it does not hold: *only* the standard tickets, so what happens to the others, how many are there, who handles them now.
+None of these is a lie. Each is a summary, offered in good faith, by somebody who is not thinking about the part you need. The move is not to challenge the word. It is to ask what happens in the case where it does not hold: *only* the standard tickets, so what happens to the others, how many are there, who handles them now. ^76trca
 
 The same instinct applies to any noun phrase that names a category without defining it. "Standard requests." "Normal volume." "The usual approvals." Each is a boundary somebody has drawn and not described, and the design has to know where the boundary sits.
 

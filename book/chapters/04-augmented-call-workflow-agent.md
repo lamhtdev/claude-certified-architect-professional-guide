@@ -20,11 +20,11 @@ The third definition is the precise one and worth holding exactly: an agent **pi
 
 ## Three Patterns and What Each One Costs
 
-| Pattern | What it is | Choose it when | What it costs |
-|---|---|---|---|
-| **Augmented call** | One model call, given tools, retrieval or both | The task is one step and the model needs facts or actions it does not hold | Little visibility into how the answer was reached |
-| **Workflow** | A fixed sequence of calls, each one separately inspectable | The path is settled before any request shows up | Somebody has to define the steps, and steps that never vary still get run |
-| **Agent** | Each next step selected from the last result | Which steps are needed emerges during the task | Cost per request is not predictable, and behavior is materially harder to audit |
+| Pattern            | What it is                                                 | Choose it when                                                             | What it costs                                                                   |
+| ------------------ | ---------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| **Augmented call** | One model call, given tools, retrieval or both             | The task is one step and the model needs facts or actions it does not hold | Little visibility into how the answer was reached                               |
+| **Workflow**       | A fixed sequence of calls, each one separately inspectable | The path is settled before any request shows up                            | Somebody has to define the steps, and steps that never vary still get run       |
+| **Agent**          | Each next step selected from the last result               | Which steps are needed emerges during the task                             | Cost per request is not predictable, and behavior is materially harder to audit |
 
 Anthropic's own guidance lines up with that split and adds useful detail. Explicit prompt chaining, meaning breaking a task into sequential API calls, is recommended where intermediate outputs need inspecting or where a pipeline structure has to be enforced, with each step run as a separate call precisely so it can be logged, evaluated or branched on. The most common chaining pattern is self-correction: produce a draft, review it against criteria, then refine. Subagents are recommended for work that can run in parallel, needs isolated context, or forms genuinely independent workstreams. Direct work is recommended for simple tasks, for sequential operations, and for tasks that have to carry context across steps.<sup>[1]</sup>
 
